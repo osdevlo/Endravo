@@ -165,6 +165,9 @@
       color: var(--text);
     }
 
+    /* Keep linked section headings below the sticky header. */
+    .content [id] { scroll-margin-top: 104px; }
+
     .content p {
       margin: 12px 0;
       color: var(--muted);
@@ -256,6 +259,8 @@
         padding: 24px;
       }
 
+      .content [id] { scroll-margin-top: 150px; }
+
       .page-header h1 {
         font-size: 1.8rem;
       }
@@ -302,7 +307,7 @@
       </div>
 
       <div class="content">
-        <div class="update-date"><strong>Last Updated:</strong> October 20, 2026</div>
+        <div class="update-date"><strong>Last Updated:</strong> December 15, 2026</div>
 
         <h2>Introduction</h2>
         <p>
@@ -316,6 +321,7 @@
           <li><strong>Training Data:</strong> Information about your workouts, routes, running metrics, strength sessions, and recovery data.</li>
           <li><strong>Device Information:</strong> Data from your Apple Watch and iPhone, including health and fitness metrics.</li>
           <li><strong>Location Data:</strong> When enabled, we collect GPS location data to track routes and distance.</li>
+          <li><strong>Connected Services:</strong> If you choose to connect Strava, Garmin Connect™, or COROS, we receive and send the information described in the <a href="#strava">Strava</a>, <a href="#garmin">Garmin</a>, and <a href="#coros">COROS</a> sections below.</li>
           <li><strong>Communication Data:</strong> If you contact us, we collect the content of your messages and contact information.</li>
           <li><strong>Usage Analytics:</strong> We collect information about how you interact with our Service, including features used and time spent in the app.</li>
         </ul>
@@ -331,7 +337,7 @@
           <li>Analyze usage patterns to enhance user experience</li>
           <li>Detect, prevent, and address technical or security issues</li>
           <li>Comply with legal obligations</li>
-          <li>Improve algorithm accuracy for training personalization</li>
+          <li>Improve algorithm accuracy for training personalization (never with Garmin data; see the <a href="#garmin-ai">AI Transparency Statement for Garmin data</a>)</li>
         </ul>
 
         <h2>3. Data Sharing and Disclosure</h2>
@@ -344,6 +350,7 @@
           <li><strong>Legal Requirements:</strong> We may disclose information if required by law, court order, or government request to protect our legal rights or comply with legal obligations.</li>
           <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, bankruptcy, or sale of assets, your information may be transferred as part of that transaction.</li>
           <li><strong>With Your Consent:</strong> We may share your information when you explicitly consent to such sharing.</li>
+          <li><strong>Connected Services:</strong> When you connect Strava, Garmin Connect™, or COROS, information moves between Endravo and that service only as described in its section below.</li>
         </ul>
 
         <h2 id="strava">Strava Connection and Activity Sharing</h2>
@@ -357,6 +364,34 @@
           <li><strong>Strava’s use of API usage data:</strong> Strava may monitor and collect data about use of its API and use that information for its business purposes, including service improvements, support, and compliance with its API terms.</li>
         </ul>
         <p>Strava handles information sent to its service under its <a href="https://www.strava.com/legal/privacy">Privacy Policy</a> and <a href="https://www.strava.com/legal/terms">Terms of Service</a>. This policy does not replace or override Strava’s policy. Endravo is independent and is not sponsored or endorsed by Strava. See <a href="support.html#strava">Endravo’s Strava support guide</a> for instructions.</p>
+
+        <h2 id="garmin">Garmin Connect™ Connection</h2>
+        <p>Connecting your Garmin account is optional. As the feature becomes available, you can turn it on in Endravo on iPhone, Android, or the web dashboard. You connect on Garmin’s own sign-in and consent page, so Endravo never receives your Garmin password. On that page you choose which permissions to share, and you can change them later in Garmin Connect.</p>
+        <ul>
+          <li><strong>Data Endravo receives from Garmin:</strong> your Garmin user identifier, the permissions you granted, and connection tokens; and, for activities recorded on your Garmin device after you connect, the activity type and name, start time and time zone, duration, distance, pace and speed, heart rate, power, cadence, elevation, laps, calories, GPS location samples, and the name of the Garmin device that recorded it. Endravo does not request Garmin health or women’s health data such as sleep, stress, or menstrual cycle data.</li>
+          <li><strong>Data Endravo sends to Garmin:</strong> when you choose, your planned Endravo workouts (name, sport, steps, targets, and date) go to your Garmin Connect calendar, and routes you create in Endravo (name, GPS points, elevation, distance, and named waypoints) go to Garmin as courses, so you can follow them on your Garmin device. Once sent, they are handled by Garmin under Garmin’s privacy policy.</li>
+          <li><strong>How Endravo uses Garmin data:</strong> only to provide features to you: showing your Garmin activities in your Endravo training history and calendar, matching them with your planned workouts, calculating activity stats such as pace, heart-rate zones, and training load, and preventing duplicates when the same workout also arrives from Apple Health or Health Connect. Garmin data is shown only to you in your Endravo account, labeled with your Garmin device. It is not used for advertising.</li>
+          <li><strong>Not sold or passed on:</strong> Endravo does not sell, rent, or trade Garmin data and does not share it with advertisers or data brokers. Garmin activities are never uploaded to Strava, COROS, Intervals.icu, or any other platform, and Endravo does not copy them into Apple Health or Health Connect.</li>
+          <li><strong>Who processes Garmin data:</strong> only Endravo’s cloud provider, Google Cloud and Firebase (Google LLC, United States). Cloud Functions runs Endravo’s backend, which connects to Garmin, receives activity notifications, and sends workouts and courses. Cloud Firestore stores activity data and connection tokens; the tokens cannot be read by the apps. Cloud Storage keeps activity data as received from Garmin. Firebase Hosting and Authentication serve the web dashboard and sign you in. The Endravo apps and web dashboard display your Garmin data to you. No other company receives it: Google Analytics for Firebase records app usage events only, never Garmin data; Endravo’s AI training-plan service, Google’s Gemini AI service, Strava, Intervals.icu, and COROS never receive it; and map providers receive only requests for the map area on your screen, not your activity data.</li>
+          <li><strong>How long Endravo keeps it:</strong> connection tokens are kept only while Garmin is connected. Imported Garmin activities stay in your Endravo history until you delete them, ask us to delete them, or delete your account. Deleted data leaves our backups within 90 days, as described in Data Retention.</li>
+          <li><strong>Withdraw consent or disconnect:</strong> in Endravo, open <strong>Profile → Data &amp; Permissions → Garmin → Disconnect Garmin</strong>. Endravo then stops receiving your Garmin data, asks Garmin to end the connection, and deletes your connection tokens. You can also remove Endravo in the Garmin Connect app under <strong>Settings → Connected Apps</strong>, which stops Garmin from sending data to Endravo. Workouts and courses already sent to Garmin stay in Garmin Connect; delete them there.</li>
+          <li><strong>Access, correction, export, and deletion:</strong> email <a href="mailto:info@osvaldolopez.us?subject=Garmin%20data%20request">info@osvaldolopez.us</a> to get a copy of the Garmin data Endravo holds in a portable format, to have it deleted, or to fix an outdated copy. Activity data comes from your Garmin device, so correct the activity itself in Garmin Connect. We verify account ownership as needed and confirm in writing when deletion is complete. Deleting your Endravo account also disconnects Garmin and deletes your Garmin data.</li>
+        </ul>
+        <h3 id="garmin-ai">AI Transparency Statement for Garmin data</h3>
+        <p>Endravo does not use artificial intelligence or machine-learning models to process Garmin data. Garmin data, and any values calculated from it, are kept out of Endravo’s AI-generated training plans, AI workout insights, screenshot import (which uses Google Gemini), and the machine-learning models that run on your device. Garmin data is never used to train, evaluate, or improve any AI or machine-learning model. Stats for Garmin activities are calculated with standard formulas.</p>
+        <p>If Endravo ever offers an optional feature that uses AI with Garmin data, it will be off by default. Before you turn it on, we will explain which data it uses, which AI service processes it, and why, and we will ask for your explicit consent. You will be able to withdraw that consent at any time in the app, which stops the processing.</p>
+        <p>Garmin handles the data in your Garmin account under the <a href="https://www.garmin.com/en-US/privacy/connect/policy/">Garmin Connect Privacy Policy</a>. This policy does not replace or override Garmin’s. Endravo is independent and is not sponsored or endorsed by Garmin. Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries.</p>
+
+        <h2 id="coros">COROS Connection</h2>
+        <p>Connecting your COROS account is optional. As the feature becomes available, you can turn it on in Endravo on iPhone, Android, or the web dashboard. You sign in on COROS’s own authorization page, so Endravo never receives your COROS password.</p>
+        <ul>
+          <li><strong>Data Endravo sends to COROS:</strong> when you choose, your planned Endravo running, cycling, and trail-running workouts (name, sport, steps, targets, and date) go to your COROS training schedule so they appear on your COROS watch. Endravo cannot remove a workout after sending it; delete or move it in the COROS app.</li>
+          <li><strong>Data Endravo receives from COROS:</strong> connection tokens and the result of each workout it sends, such as whether the workout was scheduled. Endravo does not currently import your COROS activities or read COROS health data such as sleep, heart-rate variability, or menstrual cycle data. We will update this section before Endravo imports COROS activities or sends routes to COROS.</li>
+          <li><strong>How it is used and who processes it:</strong> only to put your planned workouts on your COROS watch. Connection tokens are stored on Endravo’s backend at Google Cloud and Firebase (Google LLC, United States) and cannot be read by the apps. Endravo does not sell COROS data, use it for advertising, pass it to other platforms, or use it to train AI models.</li>
+          <li><strong>Withdraw consent or disconnect:</strong> in Endravo, open <strong>Profile → Data &amp; Permissions → COROS → Disconnect COROS</strong>. Endravo revokes its access with COROS and deletes your connection tokens. Workouts already sent stay in your COROS account.</li>
+          <li><strong>Access and deletion:</strong> email <a href="mailto:info@osvaldolopez.us?subject=COROS%20data%20request">info@osvaldolopez.us</a> to get a copy of, or delete, the COROS-related data Endravo holds. We verify account ownership as needed and confirm in writing when deletion is complete.</li>
+        </ul>
+        <p>COROS handles the data in your COROS account under the <a href="https://us.coros.com/privacy">COROS Privacy Policy</a>. This policy does not replace or override COROS’s. Endravo is independent and is not sponsored or endorsed by COROS.</p>
 
         <h2>4. Data Security</h2>
         <p>
@@ -399,7 +434,8 @@
         </p>
         <ul>
           <li><strong>Account Data:</strong> Retained while your account is active and for a reasonable period afterward</li>
-          <li><strong>Training Data:</strong> Retained to maintain your training history and AI model accuracy</li>
+          <li><strong>Training Data:</strong> Retained to maintain your training history and AI model accuracy (Garmin data is never used for AI models)</li>
+          <li><strong>Connected-Service Credentials:</strong> Deleted when you disconnect Strava, Garmin, or COROS</li>
           <li><strong>Backups:</strong> May be retained in backups for recovery purposes for up to 90 days after deletion</li>
           <li><strong>Legal Requirements:</strong> Retained as required by law</li>
         </ul>
