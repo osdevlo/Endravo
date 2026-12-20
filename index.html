@@ -27,7 +27,7 @@
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 
     body {
       margin: 0;
@@ -1897,18 +1897,43 @@
     @media (max-width: 760px) {
       body { padding-bottom: 78px; }
 
-      .nav-cta,
       main a[href^="https://apps.apple.com"] {
         display: none !important;
       }
+
+      html { scroll-padding-top: 132px; }
 
       .nav-inner {
         min-height: auto;
         padding: 14px 0;
       }
 
-      .nav-links a:not(.nav-cta) {
-        display: none;
+      /* Phones: Log in sits on the logo's row; the three section links get the row below. */
+      .nav-inner {
+        position: relative;
+        flex-wrap: wrap;
+        row-gap: 10px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: clamp(12px, 5vw, 22px);
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 6px;
+        font-size: 0.9rem;
+      }
+
+      .nav-links .nav-cta {
+        position: absolute;
+        top: 16px;
+        right: 0;
+        padding: 7px 12px;
+      }
+
+      .nav-links a:not(.nav-cta)::after {
+        bottom: -4px;
       }
 
       .hero {
@@ -2141,16 +2166,10 @@
         <span>Endravo</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#screens">App Screens</a>
-        <a href="#new">What's New</a>
-        <a href="#product">Product</a>
         <a href="#features">Features</a>
-        <a href="#offline-maps">Offline Maps</a>
-        <a href="#planning">Planning</a>
-        <a href="#platform">Platform</a>
-        <a href="support.html">Support</a>
-        <a href="https://dashboard.endravo.app" target="_blank" rel="noopener noreferrer">Dashboard</a>
-        <a class="nav-cta" href="https://apps.apple.com/us/app/endravo/id6761561213" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href="#beta">Beta features</a>
+        <a href="#coming-soon">Coming soon</a>
+        <a class="nav-cta" href="https://dashboard.endravo.app">Log in</a>
       </nav>
     </div>
   </header>
@@ -2531,6 +2550,41 @@
             <h3>Web dashboard</h3>
             <p>Review weekly load, recovery, health metrics, completed activities, and AI plan adjustments on a larger screen.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beta">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Beta features</p>
+          <h2>Coaching, now in beta.</h2>
+          <p>
+            Coaches build training plans and share them with their athletes. Athletes add a plan to their calendar, train with it on iPhone and Apple Watch, and get feedback on the workouts they finish. Coaching is in beta, so some parts may change.
+          </p>
+          <span class="release-badge">Beta</span>
+        </div>
+        <div class="release-list" aria-label="Coaching beta features">
+          <article><strong>Groups with a join code</strong><span>Athletes join a coach’s group with its code, and the coach confirms who gets in.</span></article>
+          <article><strong>Plans on every athlete’s calendar</strong><span>Athletes add a coach’s plan in one step. When the coach changes the plan, their calendars update too.</span></article>
+          <article><strong>Feedback on finished workouts</strong><span>Coaches comment on the workouts athletes finish from their plans, and athletes reply.</span></article>
+          <article><strong>You choose what your coach sees</strong><span>Share only your coach’s plans, or the workouts you finished from them too. Your other workouts stay private.</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coming-soon">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Coming soon</p>
+          <h2>More ways to train with Endravo.</h2>
+          <p>These are on the way and not available yet.</p>
+        </div>
+        <div class="release-list" aria-label="Features coming soon">
+          <article><strong>Android app</strong><span>Plans, structured workouts, routes, and recovery on Android phones, with Health Connect.</span></article>
+          <article><strong>Wear OS app</strong><span>Record workouts, follow structured intervals, and get workout alerts on a Wear OS watch.</span></article>
+          <article><strong>COROS</strong><span>Connect your COROS account to Endravo.</span></article>
+          <article><strong>Suunto</strong><span>Connect your Suunto account to Endravo.</span></article>
         </div>
       </div>
     </section>

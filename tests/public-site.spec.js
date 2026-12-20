@@ -61,3 +61,31 @@ test('support disclosures expand and collapse with keyboard', async ({ page }) =
   await summary.press('Enter');
   await expect(page.getByRole('link', { name: 'Strava’s My Apps settings', exact: true })).toBeHidden();
 });
+test('landing top bar goes to Features, Beta features and Coming soon, and has Log in', async ({ page }) => {
+  await page.goto(base);
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  const links = nav.getByRole('link');
+  await expect(links).toHaveText(['Features', 'Beta features', 'Coming soon', 'Log in']);
+  for (const link of await links.all()) await expect(link).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Log in', exact: true })).toHaveAttribute('href', 'https://dashboard.endravo.app');
+  for (const [name, hash, heading] of [
+    ['Beta features', '#beta', 'Coaching, now in beta.'],
+    ['Coming soon', '#coming-soon', 'More ways to train with Endravo.'],
+    ['Features', '#features', 'Everything that shapes a better training week.'],
+  ]) {
+    await nav.getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${hash}$`));
+    const target = page.getByRole('heading', { name: heading, exact: true });
+    await expect(target).toBeInViewport();
+    // The heading lands below the sticky top bar, not under it.
+    await expect.poll(async () => {
+      const headerBottom = await page.locator('header.nav').evaluate(el => el.getBoundingClientRect().bottom);
+      return (await target.evaluate(el => el.getBoundingClientRect().top)) >= headerBottom;
+    }).toBe(true);
+  }
+  await expect(page.locator('#coming-soon')).toContainText('Android app');
+  await expect(page.locator('#coming-soon')).toContainText('Wear OS app');
+  await expect(page.locator('#coming-soon')).toContainText('COROS');
+  await expect(page.locator('#coming-soon')).toContainText('Suunto');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});

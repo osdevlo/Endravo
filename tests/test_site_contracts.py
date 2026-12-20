@@ -25,6 +25,24 @@ class Document(HTMLParser):
         if tag in ('img', 'script') and 'src' in a: self.assets.append(a['src'])
         if tag == 'link' and a.get('rel') in ('stylesheet', 'icon') and 'href' in a: self.assets.append(a['href'])
 
+class PrimaryNav(HTMLParser):
+    """The links in a page's top bar (the nav labelled Primary navigation), as (href, text)."""
+    def __init__(self, path):
+        super().__init__(convert_charrefs=True)
+        self.links, self.depth, self.href, self.text = [], 0, None, ''
+        self.feed(path.read_text())
+    def handle_starttag(self, tag, pairs):
+        a = dict(pairs)
+        if tag == 'nav' and a.get('aria-label') == 'Primary navigation': self.depth = 1
+        elif tag == 'nav' and self.depth: self.depth += 1
+        if self.depth and tag == 'a': self.href, self.text = a.get('href'), ''
+    def handle_data(self, data):
+        if self.href is not None: self.text += data
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.href is not None:
+            self.links.append((self.href, ' '.join(self.text.split()))); self.href = None
+        if tag == 'nav' and self.depth: self.depth -= 1
+
 class PublicSiteContracts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -55,6 +73,18 @@ class PublicSiteContracts(unittest.TestCase):
     def test_section_ids_are_unique(self):
         for name, doc in self.docs.items():
             with self.subTest(page=name): self.assertEqual(doc.duplicates, [])
+    def test_landing_top_bar_has_only_features_beta_coming_soon_and_log_in(self):
+        self.assertEqual(PrimaryNav(ROOT / 'index.html').links, [
+            ('#features', 'Features'), ('#beta', 'Beta features'), ('#coming-soon', 'Coming soon'),
+            ('https://dashboard.endravo.app', 'Log in')])
+        doc = self.docs['index.html']
+        for section in ('features', 'beta', 'coming-soon'):
+            with self.subTest(section=section): self.assertIn(section, doc.ids)
+        text = (ROOT / 'index.html').read_text()
+        for phrase in ('Coaching, now in beta.', 'Coaching is in beta, so some parts may change.',
+                       '<strong>Android app</strong>', '<strong>Wear OS app</strong>',
+                       '<strong>COROS</strong>', '<strong>Suunto</strong>', 'not available yet'):
+            with self.subTest(phrase=phrase): self.assertIn(phrase, text)
     def test_privacy_policy_covers_connected_services(self):
         doc = self.docs['privacy-policy.html']
         for section in ('strava', 'garmin', 'garmin-ai', 'coros'):
